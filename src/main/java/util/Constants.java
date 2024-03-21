@@ -1,0 +1,23 @@
+package util;
+
+import java.awt.*;
+import java.io.InputStream;
+
+public class Constants {
+    public static final int FRAME_WIDTH = 1920;
+    public static final int FRAME_HEIGHT = 1080;
+
+    public static Font menuFont;
+
+    static {
+        try {
+            InputStream is = Constants.class.getResourceAsStream("/fs-tetrisy.ttf");
+            assert is != null;
+            menuFont = Font.createFont(Font.TRUETYPE_FONT, is);
+        } catch (Exception e) {
+            e.printStackTrace();
+            // Provide a default font in case of failure
+            menuFont = new Font("Arial", Font.PLAIN, 12); // or any other default font
+        }
+    }
+}
