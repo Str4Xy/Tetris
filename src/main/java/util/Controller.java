@@ -2,6 +2,7 @@ package util;
 
 import gui.Frame;
 import gui.MenuView.MenuView;
+import gui.SinglePlayerView.SinglePlayerView;
 
 import javax.swing.*;
 import java.awt.*;
@@ -13,6 +14,7 @@ public class Controller {
     private final CardLayout cardLayout;
 
     private MenuView menuView;
+    private SinglePlayerView singlePlayerView;
 
     public Controller() {
         cardLayout = new CardLayout();
@@ -28,7 +30,18 @@ public class Controller {
     }
 
     private void createMenuView() {
-        menuView = new MenuView();
+        menuView = new MenuView(this);
         mainPanel.add(menuView, "MenuView");
+    }
+
+    public void createSinglePlayerView() {
+        singlePlayerView = new SinglePlayerView();
+        mainPanel.add(singlePlayerView, "SinglePlayerView");
+
+        frame.setSize(new Dimension(Constants.SINGLE_PLAYER_VIEW_WIDTH, Constants.SINGLE_PLAYER_VIEW_HEIGHT));
+        frame.repaint();
+
+
+        cardLayout.show(mainPanel, "SinglePlayerView");
     }
 }

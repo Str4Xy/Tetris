@@ -7,6 +7,9 @@ public class Constants {
     public static final int FRAME_WIDTH = 1920;
     public static final int FRAME_HEIGHT = 1080;
 
+    public static final int SINGLE_PLAYER_VIEW_WIDTH = 1200;
+    public static final int SINGLE_PLAYER_VIEW_HEIGHT = 900;
+
     public static Font menuFont;
 
     static {

@@ -1,6 +1,7 @@
 package gui.MenuView;
 
 import util.Constants;
+import util.Controller;
 
 import javax.imageio.ImageIO;
 import javax.swing.*;
@@ -15,14 +16,15 @@ public class MenuView extends JPanel {
     // Components
     private ButtonBox buttonBox;
 
-    public MenuView() {
+    public MenuView(Controller controller) {
         setLayout(null);
-        buildView();
+        buildView(controller);
     }
 
-    private void buildView() {
+    private void buildView(Controller controller) {
         loadBackgroundImage();
         createMainMenuLabel();
+        createButtonBox(controller);
     }
 
     private void createMainMenuLabel() {
@@ -34,6 +36,12 @@ public class MenuView extends JPanel {
         mainMenuLabel.setForeground(Color.WHITE);
         mainMenuLabel.setBounds(50, 50, 800, 150);
         add(mainMenuLabel);
+    }
+
+    private void createButtonBox(Controller controller) {
+        buttonBox = new ButtonBox(controller);
+        buttonBox.setBounds(50, 200, 800, 600);
+        add(buttonBox);
     }
 
     private void loadBackgroundImage() {
