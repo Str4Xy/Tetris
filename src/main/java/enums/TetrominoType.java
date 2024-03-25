@@ -5,8 +5,14 @@ import java.util.ArrayList;
 import java.util.Arrays;
 
 public enum TetrominoType {
-    T_TYPE(new ArrayList<>(Arrays.asList(new Point(0, 0), new Point(-1, 0), new Point(0, -1), new Point(1, 0))), Color.GREEN);
-    // TODO: Create the other 6 Tetronimo Types
+    T_TYPE(new ArrayList<>(Arrays.asList(new Point(0, 0), new Point(-1, 0), new Point(0, -1), new Point(1, 0))), Color.MAGENTA),
+    I_TYPE(new ArrayList<>(Arrays.asList(new Point(0, 0), new Point(-1, 0), new Point(1, 0), new Point(2, 0))), Color.CYAN),
+    O_TYPE(new ArrayList<>(Arrays.asList(new Point(0, 0), new Point(1, 0), new Point(1, 1), new Point(0, 1))), Color.YELLOW),
+    J_TYPE(new ArrayList<>(Arrays.asList(new Point(0, 0), new Point(0, -1), new Point(0, 1), new Point(-1, 1))), Color.BLUE),
+    L_TYPE(new ArrayList<>(Arrays.asList(new Point(0, 0), new Point(0, -1), new Point(0, 1), new Point(1, 1))), Color.ORANGE),
+    S_TYPE(new ArrayList<>(Arrays.asList(new Point(0, 0), new Point(0, -1), new Point(1, -1), new Point(-1, 0))), Color.GREEN),
+    Z_TYPE(new ArrayList<>(Arrays.asList(new Point(0, 0), new Point(-1, -1), new Point(0, -1), new Point(1, 0))), Color.RED);
+
 
     private final ArrayList<Point> coordinates;
     private final Color color;

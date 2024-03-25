@@ -44,6 +44,12 @@ public class TetrisTimer extends SwingWorker<Void, Void> {
         Point currentPos = gameFieldModel.getActiveTetronimo().getPosition();
         Point newPos = new Point(currentPos.x, currentPos.y + 1);
 
+        // Checks if the active tetronimo collides, will create a new one if so
+        if (gameFieldModel.tetronimoCollides(positions, 0, 1)) {
+            gameFieldModel.createNewTetronimo();
+            return;
+        }
+
         // Sets the actual new Position
         gameFieldModel.getActiveTetronimo().setPosition(newPos);
 

@@ -65,6 +65,9 @@ public class Controller {
                     case KeyEvent.VK_RIGHT:
                         logic.moveTetronimoOnXAxis(1);
                         break;
+                    case KeyEvent.VK_SPACE:
+                        logic.rotateTetronimo();
+                        break;
                 }
             }
 
