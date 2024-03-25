@@ -1,4 +1,4 @@
-package gui.Components;
+package gui.Components.Panels;
 
 import javax.sound.sampled.Line;
 import javax.swing.*;

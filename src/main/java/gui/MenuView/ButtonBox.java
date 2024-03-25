@@ -3,7 +3,6 @@ package gui.MenuView;
 import util.Controller;
 
 import javax.swing.*;
-import java.awt.*;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 
@@ -79,7 +78,7 @@ public class ButtonBox extends JPanel {
         singlePlayer.addActionListener(new ActionListener() {
             @Override
             public void actionPerformed(ActionEvent e) {
-                controller.createSinglePlayerView();
+                controller.startSinglePlayerGame();
             }
         });
 

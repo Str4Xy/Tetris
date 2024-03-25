@@ -1,10 +1,15 @@
 package gui.SinglePlayerView;
 
 
-import gui.Components.*;
+import gui.Components.Panels.*;
+import logic.Field;
 
+import javax.imageio.ImageIO;
 import javax.swing.*;
 import java.awt.*;
+import java.io.IOException;
+import java.net.URL;
+
 
 public class SinglePlayerView extends JPanel {
 
@@ -16,6 +21,8 @@ public class SinglePlayerView extends JPanel {
     private ScorePanel scorePanel;
     private StatisticsPanel statisticsPanel;
 
+    private Image backgroundImage;
+
     public SinglePlayerView() {
         setLayout(null);
 
@@ -23,6 +30,8 @@ public class SinglePlayerView extends JPanel {
     }
 
     private void buildUI() {
+        loadBackgroundImage();
+
         createGamePanel();
         createLinesPanel();
         createGameModePanel();
@@ -30,6 +39,28 @@ public class SinglePlayerView extends JPanel {
         createScorePanel();
         createNextPanel();
         createLevelPanel();
+    }
+
+    private void loadBackgroundImage() {
+        try {
+            URL imageURL = getClass().getResource("/Tetris_SinglePlayer_Background.jpg");
+            if (imageURL != null) {
+                backgroundImage = ImageIO.read(imageURL);
+            }
+        } catch (IOException e) {
+            System.err.println("Loading the background image failed!");
+            e.printStackTrace();
+        }
+    }
+
+    public void updateGameField(Field[][] gameField) {
+        for (int i = 0; i < gameField.length; i++) {
+            for (int j = 0; j < gameField[0].length; j++) {
+                gamePanel.getGameField()[i][j].setBackground(gameField[i][j].getColor());
+            }
+        }
+
+        gamePanel.repaint();
     }
 
     private void createGamePanel() {
@@ -72,5 +103,14 @@ public class SinglePlayerView extends JPanel {
         levelPanel = new LevelPanel();
         levelPanel.setBounds(780, 720, 250, 100);
         add(levelPanel);
+    }
+
+    @Override
+    protected void paintComponent(Graphics g) {
+        super.paintComponent(g);
+        // Draw the background image
+        if (backgroundImage != null) {
+            g.drawImage(backgroundImage, 0, 0, getWidth(), getHeight(), this);
+        }
     }
 }

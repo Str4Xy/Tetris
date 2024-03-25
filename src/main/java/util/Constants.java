@@ -10,6 +10,12 @@ public class Constants {
     public static final int SINGLE_PLAYER_VIEW_WIDTH = 1200;
     public static final int SINGLE_PLAYER_VIEW_HEIGHT = 900;
 
+    public static final int TETRIS_WIDTH = 10;
+    public static final int TETRIS_HEIGHT = 24;
+
+    // The amount of milliseconds, until the active Tetronimo moves downwards
+    public static final int TETRIS_TIMER = 300;
+
     public static Font menuFont;
 
     static {
