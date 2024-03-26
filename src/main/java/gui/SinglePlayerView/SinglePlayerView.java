@@ -105,6 +105,10 @@ public class SinglePlayerView extends JPanel {
         add(levelPanel);
     }
 
+    public void updateLinesPanel(int lines) {
+        linesPanel.updateLabel(lines);
+    }
+
     @Override
     protected void paintComponent(Graphics g) {
         super.paintComponent(g);

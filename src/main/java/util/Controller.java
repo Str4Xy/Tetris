@@ -78,4 +78,8 @@ public class Controller {
     public void updateGameField(Field[][] gameField) {
         singlePlayerView.updateGameField(gameField);
     }
+
+    public void updateSinglePlayerView(int lines) {
+        singlePlayerView.updateLinesPanel(lines);
+    }
 }

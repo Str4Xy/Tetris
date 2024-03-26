@@ -17,6 +17,8 @@ public class GameFieldModel {
     private Tetronimo activeTetronimo;
     private boolean isRunning = false;
 
+    int lines = 0;
+
     public GameFieldModel(Controller controller) {
         this.controller = controller;
 
@@ -143,6 +145,7 @@ public class GameFieldModel {
             if (lineOccupied) {
                 fallDown(i);
                 i++;
+                controller.updateSinglePlayerView(++lines);
             }
         }
     }
