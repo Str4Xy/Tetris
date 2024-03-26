@@ -19,7 +19,7 @@ public class Controller {
 
     private MenuView menuView;
     private SinglePlayerView singlePlayerView;
-    private GameFieldModel logic;
+    private GameFieldModel gameFieldModel;
 
     public Controller() {
         cardLayout = new CardLayout();
@@ -46,7 +46,7 @@ public class Controller {
         frame.setSize(new Dimension(Constants.SINGLE_PLAYER_VIEW_WIDTH, Constants.SINGLE_PLAYER_VIEW_HEIGHT));
         frame.repaint();
 
-        logic = new GameFieldModel(this);
+        gameFieldModel = new GameFieldModel(this);
         addKeyListener();
 
         cardLayout.show(mainPanel, "SinglePlayerView");
@@ -56,21 +56,22 @@ public class Controller {
         frame.addKeyListener(new KeyAdapter() {
             @Override
             public void keyPressed(KeyEvent e) {
-                int keyCode = e.getKeyCode();
-                System.out.println(keyCode);
-                switch (keyCode) {
+                if (gameFieldModel == null || !gameFieldModel.isRunning()) {
+                    return;
+                }
+
+                switch (e.getKeyCode()) {
                     case KeyEvent.VK_LEFT:
-                        logic.moveTetronimoOnXAxis(-1);
+                        gameFieldModel.moveTetronimoOnXAxis(-1);
                         break;
                     case KeyEvent.VK_RIGHT:
-                        logic.moveTetronimoOnXAxis(1);
+                        gameFieldModel.moveTetronimoOnXAxis(1);
                         break;
                     case KeyEvent.VK_SPACE:
-                        logic.rotateTetronimo();
+                        gameFieldModel.rotateTetronimo();
                         break;
                 }
             }
-
         });
     }
 

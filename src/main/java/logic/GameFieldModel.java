@@ -11,9 +11,11 @@ import java.util.ArrayList;
 public class GameFieldModel {
 
     private final Controller controller;
-    private Field[][] fieldData;
+    private TetrisTimer tetrisTimer;
 
+    private Field[][] fieldData;
     private Tetronimo activeTetronimo;
+    private boolean isRunning = false;
 
     public GameFieldModel(Controller controller) {
         this.controller = controller;
@@ -27,8 +29,10 @@ public class GameFieldModel {
         createNewTetronimo();
         sendFieldData();
 
-        TetrisTimer timer = new TetrisTimer(this);
-        timer.execute();
+        tetrisTimer = new TetrisTimer(this);
+        tetrisTimer.execute();
+
+        isRunning = true;
     }
 
     private void initializeFieldData() {
@@ -46,7 +50,6 @@ public class GameFieldModel {
         Point newPosition = new Point(activeTetronimo.getPosition().x + offsetX, activeTetronimo.getPosition().y);
 
         if (tetronimoCollides(positions, offsetX, 0)) {
-            System.out.println("Tetronimo hits wall");
             return;
         }
 
@@ -61,8 +64,10 @@ public class GameFieldModel {
         for (Point position : positions) {
             Point oldPos = new Point(position.x + current.x, position.y + current.y);
 
-            fieldData[oldPos.y][oldPos.x].setOccupied(false);
-            fieldData[oldPos.y][oldPos.x].setColor(Color.LIGHT_GRAY);
+            if (oldPos.y >= 0) {
+                fieldData[oldPos.y][oldPos.x].setOccupied(false);
+                fieldData[oldPos.y][oldPos.x].setColor(Color.LIGHT_GRAY);
+            }
         }
     }
 
@@ -71,8 +76,10 @@ public class GameFieldModel {
             Point newPos = new Point(position.x + current.x, position.y + current.y);
             Color newColor = activeTetronimo.getTetrominoType().getColor();
 
-            fieldData[newPos.y][newPos.x].setOccupied(true);
-            fieldData[newPos.y][newPos.x].setColor(newColor);
+            if (newPos.y >= 0) {
+                fieldData[newPos.y][newPos.x].setOccupied(true);
+                fieldData[newPos.y][newPos.x].setColor(newColor);
+            }
         }
     }
 
@@ -86,7 +93,7 @@ public class GameFieldModel {
                 return true;
             }
 
-            if (fieldData[nextTo.y][nextTo.x].isOccupied() && !activeTetronimo.containsPosition(nextTo)) {
+            if (nextTo.y >= 0 && fieldData[nextTo.y][nextTo.x].isOccupied() && !activeTetronimo.containsPosition(nextTo)) {
                 return true;
             }
         }
@@ -108,7 +115,7 @@ public class GameFieldModel {
             return;
         }
 
-        // If the Tetronimo is the O_Type one, it doesnt need to be rotated
+        // If the Tetronimo is the O_Type one, it doesn't need to be rotated
         if (activeTetronimo.getTetrominoType().name().equals(TetrominoType.O_TYPE.name())) {
             return;
         }
@@ -122,22 +129,68 @@ public class GameFieldModel {
         sendFieldData();
     }
 
+    public void checkForLines() {
+        for (int i = Constants.TETRIS_HEIGHT - 1; i >= 0; i--) {
+            boolean lineOccupied = true;
+
+            for (int j = 0; j < Constants.TETRIS_WIDTH; j++) {
+                if (!fieldData[i][j].isOccupied()) {
+                    lineOccupied = false;
+                    break;
+                }
+            }
+
+            if (lineOccupied) {
+                fallDown(i);
+                i++;
+            }
+        }
+    }
+
+    private void fallDown(int line) {
+        for (int i = 0; i < Constants.TETRIS_WIDTH; i++) {
+            fieldData[line][i].setOccupied(false);
+            fieldData[line][i].setColor(Color.LIGHT_GRAY);
+
+            for (int j = line - 1; j > 0; j--) {
+                fieldData[j + 1][i].setOccupied(fieldData[j][i].isOccupied());
+                fieldData[j + 1][i].setColor(fieldData[j][i].getColor());
+            }
+        }
+    }
+
+    public void checkGameOver() {
+        ArrayList<Point> positions = activeTetronimo.getTetrominoType().getCoordinates();
+
+        for (Point position : positions) {
+            if (position.y + activeTetronimo.getPosition().y == 0) {
+                System.out.println("Game Over");
+                tetrisTimer.stopTimer();
+                isRunning = false;
+                return;
+            }
+        }
+    }
+
     protected void sendFieldData() {
         controller.updateGameField(fieldData);
     }
 
     public void createNewTetronimo() {
         activeTetronimo = TetronimoFactory.createRandomTetronimo();
-
-        for (Point point : activeTetronimo.getTetrominoType().getCoordinates()) {
-            Point position = new Point(activeTetronimo.getPosition().x + point.x, activeTetronimo.getPosition().y + point.y);
-
-            fieldData[position.y][position.x].setOccupied(true);
-            fieldData[position.y][position.x].setColor(activeTetronimo.getTetrominoType().getColor());
-        }
     }
+
+    //--------------------------------------- Getter and Setter ------------------------------//
 
     public Tetronimo getActiveTetronimo() {
         return activeTetronimo;
+    }
+
+    public boolean isRunning() {
+        return isRunning;
+    }
+
+    public void setRunning(boolean running) {
+        isRunning = running;
     }
 }

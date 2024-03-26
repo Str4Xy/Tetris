@@ -1,6 +1,5 @@
 package gui.Components;
 
-import enums.Rotation;
 import enums.TetrominoType;
 
 import java.awt.*;
@@ -10,7 +9,6 @@ public class Tetronimo {
 
     private TetrominoType tetrominoType;
     private Point position;
-    private Rotation rotation = Rotation.UP;
 
     public Tetronimo(TetrominoType tetrominoType, Point position) {
         this.tetrominoType = tetrominoType;
@@ -47,13 +45,5 @@ public class Tetronimo {
 
     public void setPosition(Point position) {
         this.position = position;
-    }
-
-    public Rotation getRotation() {
-        return rotation;
-    }
-
-    public void setRotation(Rotation rotation) {
-        this.rotation = rotation;
     }
 }
