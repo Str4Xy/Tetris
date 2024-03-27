@@ -18,6 +18,7 @@ public class GameFieldModel {
     private boolean isRunning = false;
 
     int lines = 0;
+    int level = 0;
 
     public GameFieldModel(Controller controller) {
         this.controller = controller;
@@ -143,9 +144,9 @@ public class GameFieldModel {
             }
 
             if (lineOccupied) {
-                fallDown(i);
-                i++;
-                controller.updateSinglePlayerView(++lines);
+                fallDown(i++);
+                updateLevel();
+                controller.updateSinglePlayerView(++lines, level);
             }
         }
     }
@@ -160,6 +161,18 @@ public class GameFieldModel {
                 fieldData[j + 1][i].setColor(fieldData[j][i].getColor());
             }
         }
+    }
+
+    private void updateLevel() {
+        if (lines / 10 > level) {
+            level = lines / 10;
+            tetrisTimer.calculateFallTime(level);
+        }
+    }
+
+    public void softDrop(boolean softDropActive) {
+        tetrisTimer.setSoftDropActive(softDropActive);
+        tetrisTimer.calculateFallTime(level);
     }
 
     public void checkGameOver() {

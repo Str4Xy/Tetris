@@ -13,9 +13,6 @@ public class Constants {
     public static final int TETRIS_WIDTH = 10;
     public static final int TETRIS_HEIGHT = 24;
 
-    // The amount of milliseconds, until the active Tetronimo moves downwards
-    public static final int TETRIS_TIMER = 300;
-
     public static final int TETRONIMO_START_POS_X = 5;
     public static final int TETRONIMO_START_POS_Y = -3;
 

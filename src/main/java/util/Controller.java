@@ -54,6 +54,9 @@ public class Controller {
 
     public void addKeyListener() {
         frame.addKeyListener(new KeyAdapter() {
+
+            boolean softDropPressed = false;
+
             @Override
             public void keyPressed(KeyEvent e) {
                 if (gameFieldModel == null || !gameFieldModel.isRunning()) {
@@ -70,6 +73,20 @@ public class Controller {
                     case KeyEvent.VK_SPACE:
                         gameFieldModel.rotateTetronimo();
                         break;
+                    case KeyEvent.VK_DOWN:
+                        if (!softDropPressed) {
+                            gameFieldModel.softDrop(true);
+                            softDropPressed = true;
+                        }
+                        break;
+                }
+            }
+
+            @Override
+            public void keyReleased(KeyEvent e) {
+                if (e.getKeyCode() == KeyEvent.VK_DOWN && softDropPressed) {
+                    gameFieldModel.softDrop(false);
+                    softDropPressed = false;
                 }
             }
         });
@@ -79,7 +96,7 @@ public class Controller {
         singlePlayerView.updateGameField(gameField);
     }
 
-    public void updateSinglePlayerView(int lines) {
-        singlePlayerView.updateLinesPanel(lines);
+    public void updateSinglePlayerView(int lines, int level) {
+        singlePlayerView.updateView(lines, level);
     }
 }

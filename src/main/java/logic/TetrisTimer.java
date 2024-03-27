@@ -1,7 +1,5 @@
 package logic;
 
-import util.Constants;
-
 import javax.swing.*;
 import java.awt.*;
 import java.awt.event.ActionEvent;
@@ -10,8 +8,15 @@ import java.util.ArrayList;
 
 public class TetrisTimer extends SwingWorker<Void, Void> {
 
+    public final static int DEFAULT_FALL_TIME = 1000;
+    public final static int SOFT_DROP_TIME = 25;
+
     private final GameFieldModel gameFieldModel;
+
     private Timer timer;
+    private int fallTime = DEFAULT_FALL_TIME;
+
+    private boolean softDropActive;
 
     public TetrisTimer(GameFieldModel gameFieldModel) {
         this.gameFieldModel = gameFieldModel;
@@ -19,7 +24,7 @@ public class TetrisTimer extends SwingWorker<Void, Void> {
 
     @Override
     protected Void doInBackground() {
-        timer = new Timer(Constants.TETRIS_TIMER, new ActionListener() {
+        timer = new Timer(fallTime, new ActionListener() {
             @Override
             public void actionPerformed(ActionEvent e) {
                 moveTetronimoOnFieldData();
@@ -62,5 +67,36 @@ public class TetrisTimer extends SwingWorker<Void, Void> {
         if (timer != null && timer.isRunning()) {
             timer.stop();
         }
+    }
+
+    public void calculateFallTime(int level) {
+        int newFallTime = DEFAULT_FALL_TIME;
+
+        for (int i = 0; i < level; i++) {
+            if (i < 19) {
+                newFallTime -= 50;
+            }
+
+            if (i >= 19 && newFallTime > 5) {
+                newFallTime -= 5;
+            }
+        }
+
+        if (softDropActive && newFallTime > SOFT_DROP_TIME) {
+            newFallTime = SOFT_DROP_TIME;
+        }
+
+        fallTime = newFallTime;
+        timer.setDelay(newFallTime);
+    }
+
+    //------------------------------- Getter and Setter -----------------------------//
+
+    public boolean isSoftDropActive() {
+        return softDropActive;
+    }
+
+    public void setSoftDropActive(boolean softDropActive) {
+        this.softDropActive = softDropActive;
     }
 }

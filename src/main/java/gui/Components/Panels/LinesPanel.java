@@ -18,7 +18,7 @@ public class LinesPanel extends JPanel {
     }
 
     private void initializeLabel() {
-        lines = new JLabel("Lines = 0000", SwingConstants.CENTER);
+        lines = new JLabel("Lines: 0000", SwingConstants.CENTER);
         int fontSize = 25;
 
         // Sets font settings and adds the Label to the View
@@ -28,7 +28,7 @@ public class LinesPanel extends JPanel {
     }
 
     public void updateLabel(int linesCount) {
-        String formattedLines = String.format("Lines = %04d", linesCount);
+        String formattedLines = String.format("Lines: %04d", linesCount);
         lines.setText(formattedLines);
     }
 }

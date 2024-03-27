@@ -101,12 +101,13 @@ public class SinglePlayerView extends JPanel {
 
     private void createLevelPanel() {
         levelPanel = new LevelPanel();
-        levelPanel.setBounds(780, 720, 250, 100);
+        levelPanel.setBounds(780, 720, 280, 100);
         add(levelPanel);
     }
 
-    public void updateLinesPanel(int lines) {
+    public void updateView(int lines, int level) {
         linesPanel.updateLabel(lines);
+        levelPanel.updateLabel(level);
     }
 
     @Override
