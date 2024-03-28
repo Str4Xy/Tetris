@@ -105,9 +105,10 @@ public class SinglePlayerView extends JPanel {
         add(levelPanel);
     }
 
-    public void updateView(int lines, int level) {
+    public void updateView(int lines, int level, int score) {
         linesPanel.updateLabel(lines);
         levelPanel.updateLabel(level);
+        scorePanel.updateLabel(score);
     }
 
     @Override

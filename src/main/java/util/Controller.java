@@ -96,7 +96,7 @@ public class Controller {
         singlePlayerView.updateGameField(gameField);
     }
 
-    public void updateSinglePlayerView(int lines, int level) {
-        singlePlayerView.updateView(lines, level);
+    public void updateSinglePlayerView(int lines, int level, int score) {
+        singlePlayerView.updateView(lines, level, score);
     }
 }

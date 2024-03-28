@@ -17,8 +17,7 @@ public class GameFieldModel {
     private Tetronimo activeTetronimo;
     private boolean isRunning = false;
 
-    int lines = 0;
-    int level = 0;
+    int lines = 0, level = 0, score = 0;
 
     public GameFieldModel(Controller controller) {
         this.controller = controller;
@@ -133,22 +132,38 @@ public class GameFieldModel {
     }
 
     public void checkForLines() {
+        int adjacentLines = 0;
+
+        // Iterates from downside of the array upwards
         for (int i = Constants.TETRIS_HEIGHT - 1; i >= 0; i--) {
             boolean lineOccupied = true;
-
+            // Checks every line, if every cell within the line is occupied, the line has to be removed
             for (int j = 0; j < Constants.TETRIS_WIDTH; j++) {
+
+                // If a grid cell isn't occupied
                 if (!fieldData[i][j].isOccupied()) {
                     lineOccupied = false;
+
+                    if (adjacentLines > 0) {
+                        score += calculateScore(adjacentLines);
+                        controller.updateSinglePlayerView(lines, level, score);
+                        adjacentLines = 0;
+                    }
                     break;
                 }
             }
 
             if (lineOccupied) {
                 fallDown(i++);
+                adjacentLines++;
+                lines++;
                 updateLevel();
-                controller.updateSinglePlayerView(++lines, level);
             }
         }
+    }
+
+    private int calculateScore(int adjLines) {
+        return Constants.SCORE_ADJACENT_LINES[adjLines - 1] * (level + 1);
     }
 
     private void fallDown(int line) {
@@ -179,8 +194,8 @@ public class GameFieldModel {
         ArrayList<Point> positions = activeTetronimo.getTetrominoType().getCoordinates();
 
         for (Point position : positions) {
+            // Game Over
             if (position.y + activeTetronimo.getPosition().y == 0) {
-                System.out.println("Game Over");
                 tetrisTimer.stopTimer();
                 isRunning = false;
                 return;

@@ -16,6 +16,8 @@ public class Constants {
     public static final int TETRONIMO_START_POS_X = 5;
     public static final int TETRONIMO_START_POS_Y = -3;
 
+    public static final int[] SCORE_ADJACENT_LINES = {40, 100, 300, 1200};
+
     public static Font menuFont;
 
     static {
