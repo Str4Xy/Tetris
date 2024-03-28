@@ -1,5 +1,6 @@
 package util;
 
+import enums.GameMode;
 import gui.Frame;
 import gui.MenuView.MenuView;
 import gui.SinglePlayerView.SinglePlayerView;
@@ -39,8 +40,8 @@ public class Controller {
         mainPanel.add(menuView, "MenuView");
     }
 
-    public void startSinglePlayerGame() {
-        singlePlayerView = new SinglePlayerView();
+    public void startSinglePlayerGame(GameMode gameMode) {
+        singlePlayerView = new SinglePlayerView(gameMode);
         mainPanel.add(singlePlayerView, "SinglePlayerView");
 
         frame.setSize(new Dimension(Constants.SINGLE_PLAYER_VIEW_WIDTH, Constants.SINGLE_PLAYER_VIEW_HEIGHT));

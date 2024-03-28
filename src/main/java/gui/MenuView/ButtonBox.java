@@ -1,5 +1,6 @@
 package gui.MenuView;
 
+import enums.GameMode;
 import util.Controller;
 
 import javax.swing.*;
@@ -78,7 +79,8 @@ public class ButtonBox extends JPanel {
         singlePlayer.addActionListener(new ActionListener() {
             @Override
             public void actionPerformed(ActionEvent e) {
-                controller.startSinglePlayerGame();
+                // TODO: Create Buttons for different GameModes
+                controller.startSinglePlayerGame(GameMode.A_TYPE);
             }
         });
 

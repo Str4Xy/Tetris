@@ -1,6 +1,7 @@
 package gui.SinglePlayerView;
 
 
+import enums.GameMode;
 import gui.Components.Panels.*;
 import logic.Field;
 
@@ -23,18 +24,18 @@ public class SinglePlayerView extends JPanel {
 
     private Image backgroundImage;
 
-    public SinglePlayerView() {
+    public SinglePlayerView(GameMode gameMode) {
         setLayout(null);
 
-        buildUI();
+        buildUI(gameMode);
     }
 
-    private void buildUI() {
+    private void buildUI(GameMode gameMode) {
         loadBackgroundImage();
 
         createGamePanel();
         createLinesPanel();
-        createGameModePanel();
+        createGameModePanel(gameMode);
         createStatisticsPanel();
         createScorePanel();
         createNextPanel();
@@ -75,9 +76,10 @@ public class SinglePlayerView extends JPanel {
         add(linesPanel);
     }
 
-    private void createGameModePanel() {
+    private void createGameModePanel(GameMode gameMode) {
         gameModePanel = new GameModePanel();
         gameModePanel.setBounds(55, 60, 300, 100);
+        gameModePanel.updateLabel(gameMode);
         add(gameModePanel);
     }
 
