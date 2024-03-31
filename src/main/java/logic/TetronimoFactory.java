@@ -1,6 +1,6 @@
 package logic;
 
-import enums.TetrominoType;
+import enums.TetronimoType;
 import gui.Components.Tetronimo;
 import util.Constants;
 
@@ -13,11 +13,10 @@ public class TetronimoFactory {
     }
 
     public static Tetronimo createRandomTetronimo() {
-        return new Tetronimo(getRandomTetronimoType(),
-                new Point(Constants.TETRONIMO_START_POS_X, Constants.TETRONIMO_START_POS_Y));
+        return new Tetronimo(getRandomTetronimoType());
     }
 
-    private static TetrominoType getRandomTetronimoType() {
-        return TetrominoType.values()[(int) (Math.random() * TetrominoType.values().length)];
+    private static TetronimoType getRandomTetronimoType() {
+        return TetronimoType.values()[(int) (Math.random() * TetronimoType.values().length)];
     }
 }

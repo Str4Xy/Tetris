@@ -38,20 +38,17 @@ public class TetrisTimer extends SwingWorker<Void, Void> {
 
     @Override
     protected void process(java.util.List<Void> chunks) {
-        System.out.println(gameFieldModel.getActiveTetronimo().getPosition());
         gameFieldModel.sendFieldData();
     }
 
     private void moveTetronimoOnFieldData() {
-        ArrayList<Point> positions = gameFieldModel.getActiveTetronimo().getTetrominoType().getCoordinates();
+        ArrayList<Point> coordinates = gameFieldModel.getActiveTetronimo().getCoordinates();
         Point currentPos = gameFieldModel.getActiveTetronimo().getPosition();
         Point newPos = new Point(currentPos.x, currentPos.y + 1);
 
         // Checks if the active tetronimo collides, will create a new one if so
-        if (gameFieldModel.tetronimoCollides(positions, 0, 1)) {
-            gameFieldModel.checkForLines();
-            gameFieldModel.checkGameOver();
-            gameFieldModel.createNewTetronimo();
+        if (gameFieldModel.tetronimoCollides(coordinates, 0, 1)) {
+            gameFieldModel.changeActiveTetronimo();
             return;
         }
 
@@ -59,8 +56,8 @@ public class TetrisTimer extends SwingWorker<Void, Void> {
         gameFieldModel.getActiveTetronimo().setPosition(newPos);
 
         // Applies the changes on the fieldData array
-        gameFieldModel.removeTetronimoFromGameField(positions, currentPos);
-        gameFieldModel.placeTetronimoOnGameField(positions, newPos);
+        gameFieldModel.removeTetronimoFromGameField(coordinates, currentPos);
+        gameFieldModel.placeTetronimoOnGameField(coordinates, newPos);
     }
 
     public void stopTimer() {

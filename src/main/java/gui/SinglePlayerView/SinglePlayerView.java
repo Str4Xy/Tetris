@@ -2,6 +2,7 @@ package gui.SinglePlayerView;
 
 
 import enums.GameMode;
+import enums.TetronimoType;
 import gui.Components.Panels.*;
 import logic.Field;
 
@@ -54,13 +55,13 @@ public class SinglePlayerView extends JPanel {
         }
     }
 
+    // TODO: Put into GamePanel class
     public void updateGameField(Field[][] gameField) {
         for (int i = 0; i < gameField.length; i++) {
             for (int j = 0; j < gameField[0].length; j++) {
                 gamePanel.getGameField()[i][j].setBackground(gameField[i][j].getColor());
             }
         }
-
         gamePanel.repaint();
     }
 
@@ -111,6 +112,10 @@ public class SinglePlayerView extends JPanel {
         linesPanel.updateLabel(lines);
         levelPanel.updateLabel(level);
         scorePanel.updateLabel(score);
+    }
+
+    public void updateNextTetronimo(TetronimoType tetronimoType) {
+        nextPanel.displayTetronimo(tetronimoType);
     }
 
     @Override

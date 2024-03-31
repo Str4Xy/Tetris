@@ -1,6 +1,7 @@
 package util;
 
 import enums.GameMode;
+import enums.TetronimoType;
 import gui.Frame;
 import gui.MenuView.MenuView;
 import gui.SinglePlayerView.SinglePlayerView;
@@ -99,5 +100,9 @@ public class Controller {
 
     public void updateSinglePlayerView(int lines, int level, int score) {
         singlePlayerView.updateView(lines, level, score);
+    }
+
+    public void updateNextTetronimo(TetronimoType tetronimoType) {
+        singlePlayerView.updateNextTetronimo(tetronimoType);
     }
 }

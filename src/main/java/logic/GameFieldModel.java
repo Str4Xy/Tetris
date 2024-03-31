@@ -1,6 +1,6 @@
 package logic;
 
-import enums.TetrominoType;
+import enums.TetronimoType;
 import gui.Components.Tetronimo;
 import util.Constants;
 import util.Controller;
@@ -15,6 +15,7 @@ public class GameFieldModel {
 
     private Field[][] fieldData;
     private Tetronimo activeTetronimo;
+    private Tetronimo nextTetronimo;
     private boolean isRunning = false;
 
     int lines = 0, level = 0, score = 0;
@@ -28,7 +29,10 @@ public class GameFieldModel {
     private void startLogic() {
         initializeFieldData();
 
-        createNewTetronimo();
+        activeTetronimo = TetronimoFactory.createRandomTetronimo();
+        nextTetronimo = TetronimoFactory.createRandomTetronimo();
+        controller.updateNextTetronimo(nextTetronimo.getTetrominoType());
+        
         sendFieldData();
 
         tetrisTimer = new TetrisTimer(this);
@@ -48,87 +52,98 @@ public class GameFieldModel {
     }
 
     public void moveTetronimoOnXAxis(int offsetX) {
-        ArrayList<Point> positions = activeTetronimo.getTetrominoType().getCoordinates();
+        ArrayList<Point> coordinates = activeTetronimo.getCoordinates();
         Point newPosition = new Point(activeTetronimo.getPosition().x + offsetX, activeTetronimo.getPosition().y);
 
-        if (tetronimoCollides(positions, offsetX, 0)) {
+        if (tetronimoCollides(coordinates, offsetX, 0)) {
             return;
         }
 
-        removeTetronimoFromGameField(positions, activeTetronimo.getPosition());
+        removeTetronimoFromGameField(coordinates, activeTetronimo.getPosition());
         activeTetronimo.setPosition(newPosition);
-        placeTetronimoOnGameField(positions, newPosition);
+        placeTetronimoOnGameField(coordinates, newPosition);
 
         sendFieldData();
     }
 
-    public void removeTetronimoFromGameField(ArrayList<Point> positions, Point current) {
-        for (Point position : positions) {
-            Point oldPos = new Point(position.x + current.x, position.y + current.y);
+    public void removeTetronimoFromGameField(ArrayList<Point> coordinates, Point currentPosition) {
+        for (Point coordinate : coordinates) {
+            Point oldPosition = new Point(coordinate.x + currentPosition.x, coordinate.y + currentPosition.y);
 
-            if (oldPos.y >= 0) {
-                fieldData[oldPos.y][oldPos.x].setOccupied(false);
-                fieldData[oldPos.y][oldPos.x].setColor(Color.LIGHT_GRAY);
+            if (oldPosition.y >= 0) {
+                fieldData[oldPosition.y][oldPosition.x].setOccupied(false);
+                fieldData[oldPosition.y][oldPosition.x].setColor(Color.LIGHT_GRAY);
             }
         }
     }
 
-    public void placeTetronimoOnGameField(ArrayList<Point> positions, Point current) {
-        for (Point position : positions) {
-            Point newPos = new Point(position.x + current.x, position.y + current.y);
+    public void placeTetronimoOnGameField(ArrayList<Point> coordinates, Point currentPosition) {
+        for (Point coordinate : coordinates) {
+            Point newPosition = new Point(coordinate.x + currentPosition.x, coordinate.y + currentPosition.y);
             Color newColor = activeTetronimo.getTetrominoType().getColor();
 
-            if (newPos.y >= 0) {
-                fieldData[newPos.y][newPos.x].setOccupied(true);
-                fieldData[newPos.y][newPos.x].setColor(newColor);
+            if (newPosition.y >= 0) {
+                fieldData[newPosition.y][newPosition.x].setOccupied(true);
+                fieldData[newPosition.y][newPosition.x].setColor(newColor);
             }
         }
     }
 
-    public boolean tetronimoCollides(ArrayList<Point> positions, int offsetX, int offsetY) {
-        for (Point position : positions) {
-            int newX = position.x + activeTetronimo.getPosition().x + offsetX;
-            int currentY = position.y + activeTetronimo.getPosition().y + offsetY;
-            Point nextTo = new Point(newX, currentY);
+    public boolean tetronimoCollides(ArrayList<Point> coordinates, int offsetX, int offsetY) {
+        for (Point coordinate : coordinates) {
+            int x = coordinate.x + activeTetronimo.getPosition().x + offsetX;
+            int y = coordinate.y + activeTetronimo.getPosition().y + offsetY;
+            Point pos = new Point(x, y);
 
-            if (nextTo.x < 0 || nextTo.x >= Constants.TETRIS_WIDTH || nextTo.y >= Constants.TETRIS_HEIGHT) {
+            // If the calculated position "pos" is out of bounds
+            if (pos.x < 0 || pos.x >= Constants.TETRIS_WIDTH || pos.y >= Constants.TETRIS_HEIGHT) {
                 return true;
             }
 
-            if (nextTo.y >= 0 && fieldData[nextTo.y][nextTo.x].isOccupied() && !activeTetronimo.containsPosition(nextTo)) {
+            // If the calculated position "pos" is already occupied and not part of the active Tetronimo
+            if (pos.y >= 0 && fieldData[pos.y][pos.x].isOccupied() && !activeTetronimo.containsPosition(pos)) {
                 return true;
             }
         }
         return false;
     }
 
-    @SuppressWarnings("SuspiciousNameCombination")
     public void rotateTetronimo() {
-        ArrayList<Point> positions = activeTetronimo.getTetrominoType().getCoordinates();
-        ArrayList<Point> newPositions = new ArrayList<>();
-
-        // Calculates the rotated positions
-        for (Point position : positions) {
-            newPositions.add(new Point(-position.y, position.x));
-        }
+        ArrayList<Point> coordinates = activeTetronimo.getTetrominoType().getCoordinates();
+        ArrayList<Point> newCoordinates = calculateRotatedPositions(coordinates);
 
         // Checks if the tetronimo would collide
-        if (tetronimoCollides(newPositions, 0, 0)) {
+        if (tetronimoCollides(newCoordinates, 0, 0)) {
             return;
         }
 
         // If the Tetronimo is the O_Type one, it doesn't need to be rotated
-        if (activeTetronimo.getTetrominoType().name().equals(TetrominoType.O_TYPE.name())) {
+        if (activeTetronimo.getTetrominoType().name().equals(TetronimoType.O_TYPE.name())) {
             return;
         }
 
         // Rotates the Tetronimo in the fieldData array
-        removeTetronimoFromGameField(positions, activeTetronimo.getPosition());
-        positions.clear();
-        positions.addAll(newPositions);
-        placeTetronimoOnGameField(positions, activeTetronimo.getPosition());
+        removeTetronimoFromGameField(activeTetronimo.getCoordinates(), activeTetronimo.getPosition());
+        activeTetronimo.rotate();
+        activeTetronimo.setCoordinates(newCoordinates);
+        placeTetronimoOnGameField(newCoordinates, activeTetronimo.getPosition());
 
         sendFieldData();
+    }
+
+    @SuppressWarnings("SuspiciousNameCombination")
+    public ArrayList<Point> calculateRotatedPositions(ArrayList<Point> coordinates) {
+        ArrayList<Point> newCoordinates = new ArrayList<>();
+
+        for (Point coordinate : coordinates) {
+            switch(activeTetronimo.getRotation()) {
+                case UP -> newCoordinates.add(new Point(-coordinate.y, coordinate.x));
+                case RIGHT -> newCoordinates.add(new Point(-coordinate.x, -coordinate.y));
+                case DOWN -> newCoordinates.add(new Point(coordinate.y, -coordinate.x));
+                case LEFT -> newCoordinates.add(coordinate);
+            }
+        }
+        return newCoordinates;
     }
 
     public void checkForLines() {
@@ -191,11 +206,11 @@ public class GameFieldModel {
     }
 
     public void checkGameOver() {
-        ArrayList<Point> positions = activeTetronimo.getTetrominoType().getCoordinates();
+        ArrayList<Point> coordinates = activeTetronimo.getCoordinates();
 
-        for (Point position : positions) {
+        for (Point coordinate : coordinates) {
             // Game Over
-            if (position.y + activeTetronimo.getPosition().y == 0) {
+            if (coordinate.y + activeTetronimo.getPosition().y == 0) {
                 tetrisTimer.stopTimer();
                 isRunning = false;
                 return;
@@ -207,8 +222,12 @@ public class GameFieldModel {
         controller.updateGameField(fieldData);
     }
 
-    public void createNewTetronimo() {
-        activeTetronimo = TetronimoFactory.createRandomTetronimo();
+    public void changeActiveTetronimo() {
+        checkForLines();
+        checkGameOver();
+        activeTetronimo = nextTetronimo;
+        nextTetronimo = TetronimoFactory.createRandomTetronimo();
+        controller.updateNextTetronimo(nextTetronimo.getTetrominoType());
     }
 
     //--------------------------------------- Getter and Setter ------------------------------//
@@ -223,5 +242,17 @@ public class GameFieldModel {
 
     public void setRunning(boolean running) {
         isRunning = running;
+    }
+
+    public Tetronimo getNextTetronimo() {
+        return nextTetronimo;
+    }
+
+    public void setNextTetronimo(Tetronimo nextTetronimo) {
+        this.nextTetronimo = nextTetronimo;
+    }
+
+    public void setActiveTetronimo(Tetronimo activeTetronimo) {
+        this.activeTetronimo = activeTetronimo;
     }
 }
