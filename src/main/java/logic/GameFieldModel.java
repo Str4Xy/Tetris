@@ -230,6 +230,11 @@ public class GameFieldModel {
         controller.updateNextTetronimo(activeTetronimo.getTetrominoType(), nextTetronimo.getTetrominoType());
     }
 
+    public void softDropScoreUpdate() {
+        score++;
+        controller.updateSinglePlayerView(lines, level, score);
+    }
+
     //--------------------------------------- Getter and Setter ------------------------------//
 
     public Tetronimo getActiveTetronimo() {

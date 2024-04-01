@@ -39,6 +39,10 @@ public class TetrisTimer extends SwingWorker<Void, Void> {
     @Override
     protected void process(java.util.List<Void> chunks) {
         gameFieldModel.sendFieldData();
+
+        if (softDropActive) {
+            gameFieldModel.softDropScoreUpdate();
+        }
     }
 
     private void moveTetronimoOnFieldData() {

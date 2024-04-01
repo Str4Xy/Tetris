@@ -69,7 +69,6 @@ public class ScorePanel extends JPanel {
     }
 
     public void updateLabel(int score) {
-        System.out.println("Updating label to score: " + score);
         String formattedLines = String.format(" %06d", score);
         currentScore.setText(formattedLines);
     }
