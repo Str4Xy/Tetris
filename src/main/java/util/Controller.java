@@ -102,7 +102,8 @@ public class Controller {
         singlePlayerView.updateView(lines, level, score);
     }
 
-    public void updateNextTetronimo(TetronimoType tetronimoType) {
-        singlePlayerView.updateNextTetronimo(tetronimoType);
+    public void updateNextTetronimo(TetronimoType activeType, TetronimoType nextType) {
+        singlePlayerView.updateStatistics(activeType);
+        singlePlayerView.updateNextTetronimo(nextType);
     }
 }

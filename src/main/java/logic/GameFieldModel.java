@@ -31,7 +31,7 @@ public class GameFieldModel {
 
         activeTetronimo = TetronimoFactory.createRandomTetronimo();
         nextTetronimo = TetronimoFactory.createRandomTetronimo();
-        controller.updateNextTetronimo(nextTetronimo.getTetrominoType());
+        controller.updateNextTetronimo(activeTetronimo.getTetrominoType(), nextTetronimo.getTetrominoType());
         
         sendFieldData();
 
@@ -227,7 +227,7 @@ public class GameFieldModel {
         checkGameOver();
         activeTetronimo = nextTetronimo;
         nextTetronimo = TetronimoFactory.createRandomTetronimo();
-        controller.updateNextTetronimo(nextTetronimo.getTetrominoType());
+        controller.updateNextTetronimo(activeTetronimo.getTetrominoType(), nextTetronimo.getTetrominoType());
     }
 
     //--------------------------------------- Getter and Setter ------------------------------//

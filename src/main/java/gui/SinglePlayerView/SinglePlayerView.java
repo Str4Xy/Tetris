@@ -118,6 +118,10 @@ public class SinglePlayerView extends JPanel {
         nextPanel.displayTetronimo(tetronimoType);
     }
 
+    public void updateStatistics(TetronimoType tetronimoType) {
+        statisticsPanel.increaseCounter(tetronimoType);
+    }
+
     @Override
     protected void paintComponent(Graphics g) {
         super.paintComponent(g);
