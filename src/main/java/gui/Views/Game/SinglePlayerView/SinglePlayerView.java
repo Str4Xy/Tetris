@@ -1,10 +1,10 @@
-package gui.SinglePlayerView;
+package gui.Views.Game.SinglePlayerView;
 
 
 import enums.GameMode;
 import enums.TetronimoType;
-import gui.Components.Panels.*;
-import gui.dialogs.GameOverDialog;
+import gui.Views.Game.Components.Panels.*;
+import gui.Dialogs.GameOverDialog;
 import logic.Field;
 import util.Constants;
 import util.Controller;

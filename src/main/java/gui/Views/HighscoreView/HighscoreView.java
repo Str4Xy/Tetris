@@ -1,4 +1,4 @@
-package gui.Components.HighscoreView;
+package gui.Views.HighscoreView;
 
 import util.Controller;
 

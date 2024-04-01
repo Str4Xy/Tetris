@@ -2,10 +2,10 @@ package util;
 
 import enums.GameMode;
 import enums.TetronimoType;
-import gui.Components.HighscoreView.HighscoreView;
+import gui.Views.HighscoreView.HighscoreView;
 import gui.Frame;
-import gui.MenuView.MenuView;
-import gui.SinglePlayerView.SinglePlayerView;
+import gui.Views.MenuView.MenuView;
+import gui.Views.Game.SinglePlayerView.SinglePlayerView;
 import logic.Field;
 import logic.GameFieldModel;
 

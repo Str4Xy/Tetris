@@ -1,4 +1,4 @@
-package gui.Components.Panels;
+package gui.Views.Game.Components.Panels;
 
 import util.Constants;
 

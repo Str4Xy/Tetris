@@ -1,6 +1,6 @@
-package gui.dialogs;
+package gui.Dialogs;
 
-import gui.SinglePlayerView.SinglePlayerView;
+import gui.Views.Game.SinglePlayerView.SinglePlayerView;
 import util.Constants;
 
 import javax.swing.*;

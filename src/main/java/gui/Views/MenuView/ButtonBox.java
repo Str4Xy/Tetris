@@ -1,4 +1,4 @@
-package gui.MenuView;
+package gui.Views.MenuView;
 
 import enums.GameMode;
 import util.Controller;
