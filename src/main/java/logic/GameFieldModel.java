@@ -205,7 +205,7 @@ public class GameFieldModel {
         tetrisTimer.calculateFallTime(level);
     }
 
-    public void checkGameOver() {
+    public boolean gameOver() {
         ArrayList<Point> coordinates = activeTetronimo.getCoordinates();
 
         for (Point coordinate : coordinates) {
@@ -213,9 +213,11 @@ public class GameFieldModel {
             if (coordinate.y + activeTetronimo.getPosition().y == 0) {
                 tetrisTimer.stopTimer();
                 isRunning = false;
-                return;
+                controller.gameOver();
+                return true;
             }
         }
+        return false;
     }
 
     protected void sendFieldData() {
@@ -224,7 +226,9 @@ public class GameFieldModel {
 
     public void changeActiveTetronimo() {
         checkForLines();
-        checkGameOver();
+        if (gameOver()) {
+            return;
+        }
         activeTetronimo = nextTetronimo;
         nextTetronimo = TetronimoFactory.createRandomTetronimo();
         controller.updateNextTetronimo(activeTetronimo.getTetrominoType(), nextTetronimo.getTetrominoType());

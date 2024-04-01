@@ -7,6 +7,11 @@ public class Constants {
     public static final int FRAME_WIDTH = 1920;
     public static final int FRAME_HEIGHT = 1080;
 
+    public static final String MENU_VIEW_CARD = "MenuView";
+    public static final String HIGHSCORE_VIEW_CARD = "HighscoreView";
+    public static final String SINGLE_PLAYER_VIEW_CARD = "SinglePlayerView";
+
+
     public static final int SINGLE_PLAYER_VIEW_WIDTH = 1200;
     public static final int SINGLE_PLAYER_VIEW_HEIGHT = 900;
 

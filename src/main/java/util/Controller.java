@@ -2,6 +2,7 @@ package util;
 
 import enums.GameMode;
 import enums.TetronimoType;
+import gui.Components.HighscoreView.HighscoreView;
 import gui.Frame;
 import gui.MenuView.MenuView;
 import gui.SinglePlayerView.SinglePlayerView;
@@ -21,6 +22,8 @@ public class Controller {
 
     private MenuView menuView;
     private SinglePlayerView singlePlayerView;
+    private HighscoreView highscoreView;
+
     private GameFieldModel gameFieldModel;
 
     public Controller() {
@@ -30,6 +33,7 @@ public class Controller {
 
     public void startGUI() {
         createMenuView();
+        createHighScoreView();
         cardLayout.show(mainPanel, "MenuView");
 
         // Creates the JFrame and shows it
@@ -38,12 +42,18 @@ public class Controller {
 
     private void createMenuView() {
         menuView = new MenuView(this);
-        mainPanel.add(menuView, "MenuView");
+        mainPanel.add(menuView, Constants.MENU_VIEW_CARD);
+    }
+
+    private void createHighScoreView() {
+        highscoreView = new HighscoreView(this);
+        mainPanel.add(highscoreView, Constants.HIGHSCORE_VIEW_CARD);
+
     }
 
     public void startSinglePlayerGame(GameMode gameMode) {
-        singlePlayerView = new SinglePlayerView(gameMode);
-        mainPanel.add(singlePlayerView, "SinglePlayerView");
+        singlePlayerView = new SinglePlayerView(gameMode, this);
+        mainPanel.add(singlePlayerView, Constants.SINGLE_PLAYER_VIEW_CARD);
 
         frame.setSize(new Dimension(Constants.SINGLE_PLAYER_VIEW_WIDTH, Constants.SINGLE_PLAYER_VIEW_HEIGHT));
         frame.repaint();
@@ -51,10 +61,11 @@ public class Controller {
         gameFieldModel = new GameFieldModel(this);
         addKeyListener();
 
-        cardLayout.show(mainPanel, "SinglePlayerView");
+        cardLayout.show(mainPanel, Constants.SINGLE_PLAYER_VIEW_CARD);
     }
 
     public void addKeyListener() {
+        // TODO: Extract in Class
         frame.addKeyListener(new KeyAdapter() {
 
             boolean softDropPressed = false;
@@ -92,6 +103,18 @@ public class Controller {
                 }
             }
         });
+    }
+
+    public void showCard(String cardName) {
+        cardLayout.show(mainPanel, cardName);
+    }
+
+    public void removeCard(String cardName) {
+        // TODO: Implementation
+    }
+
+    public void gameOver() {
+        singlePlayerView.showGameOver();
     }
 
     public void updateGameField(Field[][] gameField) {

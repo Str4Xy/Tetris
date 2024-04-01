@@ -4,7 +4,10 @@ package gui.SinglePlayerView;
 import enums.GameMode;
 import enums.TetronimoType;
 import gui.Components.Panels.*;
+import gui.dialogs.GameOverDialog;
 import logic.Field;
+import util.Constants;
+import util.Controller;
 
 import javax.imageio.ImageIO;
 import javax.swing.*;
@@ -14,6 +17,8 @@ import java.net.URL;
 
 
 public class SinglePlayerView extends JPanel {
+
+    private Controller controller;
 
     private GamePanel gamePanel;
     private GameModePanel gameModePanel;
@@ -25,7 +30,8 @@ public class SinglePlayerView extends JPanel {
 
     private Image backgroundImage;
 
-    public SinglePlayerView(GameMode gameMode) {
+    public SinglePlayerView(GameMode gameMode, Controller controller) {
+        this.controller = controller;
         setLayout(null);
 
         buildUI(gameMode);
@@ -120,6 +126,15 @@ public class SinglePlayerView extends JPanel {
 
     public void updateStatistics(TetronimoType tetronimoType) {
         statisticsPanel.increaseCounter(tetronimoType);
+    }
+
+    public void showGameOver() {
+        GameOverDialog dialog = new GameOverDialog(this);
+        dialog.setVisible(true);
+    }
+
+    public void endGame() {
+        controller.showCard(Constants.HIGHSCORE_VIEW_CARD);
     }
 
     @Override
