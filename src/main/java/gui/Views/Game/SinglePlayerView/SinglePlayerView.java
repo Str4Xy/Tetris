@@ -134,7 +134,7 @@ public class SinglePlayerView extends JPanel {
     }
 
     public void endGame() {
-        controller.showCard(Constants.HIGHSCORE_VIEW_CARD);
+        controller.endGame(Constants.LEADER_BOARD_VIEW);
     }
 
     @Override

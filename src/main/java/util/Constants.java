@@ -8,7 +8,7 @@ public class Constants {
     public static final int FRAME_HEIGHT = 1080;
 
     public static final String MENU_VIEW_CARD = "MenuView";
-    public static final String HIGHSCORE_VIEW_CARD = "HighscoreView";
+    public static final String LEADER_BOARD_VIEW = "LeaderBoardView";
     public static final String SINGLE_PLAYER_VIEW_CARD = "SinglePlayerView";
 
 
@@ -20,6 +20,10 @@ public class Constants {
 
     public static final int TETRONIMO_START_POS_X = 5;
     public static final int TETRONIMO_START_POS_Y = -3;
+
+    public static final Color GOLD = new Color(255, 215,0);
+    public static final Color SILVER = new Color(100, 100, 100);
+    public static final Color BRONZE = new Color(184, 115, 51);
 
     public static final int[] SCORE_ADJACENT_LINES = {40, 100, 300, 1200};
 

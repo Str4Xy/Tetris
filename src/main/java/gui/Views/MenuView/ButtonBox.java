@@ -1,6 +1,6 @@
 package gui.Views.MenuView;
 
-import enums.GameMode;
+import util.Constants;
 import util.Controller;
 
 import javax.swing.*;
@@ -80,7 +80,9 @@ public class ButtonBox extends JPanel {
             @Override
             public void actionPerformed(ActionEvent e) {
                 // TODO: Create Buttons for different GameModes
-                controller.startSinglePlayerGame(GameMode.A_TYPE);
+                //controller.startSinglePlayerGame(GameMode.A_TYPE);
+                // TODO: Switch after HighscoreView is implemented
+                controller.showCard(Constants.LEADER_BOARD_VIEW);
             }
         });
 

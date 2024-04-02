@@ -2,7 +2,7 @@ package util;
 
 import enums.GameMode;
 import enums.TetronimoType;
-import gui.Views.HighscoreView.HighscoreView;
+import gui.Views.LeaderBoardView.LeaderboardView;
 import gui.Frame;
 import gui.Views.MenuView.MenuView;
 import gui.Views.Game.SinglePlayerView.SinglePlayerView;
@@ -11,8 +11,6 @@ import logic.GameFieldModel;
 
 import javax.swing.*;
 import java.awt.*;
-import java.awt.event.KeyAdapter;
-import java.awt.event.KeyEvent;
 
 public class Controller {
 
@@ -22,9 +20,10 @@ public class Controller {
 
     private MenuView menuView;
     private SinglePlayerView singlePlayerView;
-    private HighscoreView highscoreView;
+    private LeaderboardView leaderboardView;
 
     private GameFieldModel gameFieldModel;
+    private GameKeyListener gameKeyListener;
 
     public Controller() {
         cardLayout = new CardLayout();
@@ -46,9 +45,8 @@ public class Controller {
     }
 
     private void createHighScoreView() {
-        highscoreView = new HighscoreView(this);
-        mainPanel.add(highscoreView, Constants.HIGHSCORE_VIEW_CARD);
-
+        leaderboardView = new LeaderboardView(this);
+        mainPanel.add(leaderboardView, Constants.LEADER_BOARD_VIEW);
     }
 
     public void startSinglePlayerGame(GameMode gameMode) {
@@ -59,50 +57,15 @@ public class Controller {
         frame.repaint();
 
         gameFieldModel = new GameFieldModel(this);
-        addKeyListener();
+        gameKeyListener = new GameKeyListener(gameFieldModel);
+        frame.addKeyListener(gameKeyListener);
 
         cardLayout.show(mainPanel, Constants.SINGLE_PLAYER_VIEW_CARD);
     }
 
-    public void addKeyListener() {
-        // TODO: Extract in Class
-        frame.addKeyListener(new KeyAdapter() {
-
-            boolean softDropPressed = false;
-
-            @Override
-            public void keyPressed(KeyEvent e) {
-                if (gameFieldModel == null || !gameFieldModel.isRunning()) {
-                    return;
-                }
-
-                switch (e.getKeyCode()) {
-                    case KeyEvent.VK_LEFT:
-                        gameFieldModel.moveTetronimoOnXAxis(-1);
-                        break;
-                    case KeyEvent.VK_RIGHT:
-                        gameFieldModel.moveTetronimoOnXAxis(1);
-                        break;
-                    case KeyEvent.VK_SPACE:
-                        gameFieldModel.rotateTetronimo();
-                        break;
-                    case KeyEvent.VK_DOWN:
-                        if (!softDropPressed) {
-                            gameFieldModel.softDrop(true);
-                            softDropPressed = true;
-                        }
-                        break;
-                }
-            }
-
-            @Override
-            public void keyReleased(KeyEvent e) {
-                if (e.getKeyCode() == KeyEvent.VK_DOWN && softDropPressed) {
-                    gameFieldModel.softDrop(false);
-                    softDropPressed = false;
-                }
-            }
-        });
+    public void endGame(String cardName) {
+        frame.setSize(new Dimension(Constants.FRAME_WIDTH, Constants.FRAME_HEIGHT));
+        showCard(cardName);
     }
 
     public void showCard(String cardName) {
@@ -110,7 +73,7 @@ public class Controller {
     }
 
     public void removeCard(String cardName) {
-        // TODO: Implementation
+        // TODO: Implementation (Should remove Card and GameKeyListener)
     }
 
     public void gameOver() {
