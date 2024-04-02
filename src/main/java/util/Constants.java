@@ -24,6 +24,7 @@ public class Constants {
     public static final Color GOLD = new Color(255, 215,0);
     public static final Color SILVER = new Color(100, 100, 100);
     public static final Color BRONZE = new Color(184, 115, 51);
+    public static final Color TRANSLUCENT_BLACK = new Color(0, 0, 0, 125);
 
     public static final int[] SCORE_ADJACENT_LINES = {40, 100, 300, 1200};
 

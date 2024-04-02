@@ -1,6 +1,8 @@
 package gui.Views.LeaderBoardView;
 
 import gui.Views.LeaderBoardView.Components.GradientLabel;
+import gui.Views.LeaderBoardView.Components.NamePanel;
+import util.AlphaContainer;
 import util.Constants;
 import util.Controller;
 
@@ -18,6 +20,11 @@ public class LeaderboardView extends JPanel {
     private final static int AMOUNT_SCORES = 8;
     private final GradientLabel[] labels = new GradientLabel[AMOUNT_SCORES];
 
+    private JLabel personalScore, message;
+    private NamePanel namePanel;
+    private JButton safe, exit;
+
+
     public LeaderboardView(Controller controller) {
         this.controller = controller;
 
@@ -28,6 +35,8 @@ public class LeaderboardView extends JPanel {
         createHeader();
         createBorders();
         createScoreLabels();
+        createPersonalScoreLabel();
+        createNamePanel();
     }
 
     private void createHeader() {
@@ -57,30 +66,38 @@ public class LeaderboardView extends JPanel {
 
     private void createScoreLabels() {
         for (int i = 0; i < labels.length; i++) {
+
             switch (i) {
                 case 0 -> labels[i] = new GradientLabel((i + 1) + ". Bananas:   228192", Constants.GOLD, Color.WHITE);
                 case 1 -> labels[i] = new GradientLabel((i + 1) + ". Bananas:   228192", Constants.SILVER, Color.WHITE);
                 case 2 -> labels[i] = new GradientLabel((i + 1) + ". Bananas:   228192", Constants.BRONZE, Color.WHITE);
                 default -> labels[i] = new GradientLabel((i + 1) + ". Bananas:   228192", Color.WHITE, Color.WHITE);
             }
-            labels[i].setFont(Constants.menuFont.deriveFont(Font.PLAIN, 40));
 
             int[] position = calculateLabelPosition(i);
             labels[i].setBounds(position[0], position[1], 840, 130);
+            labels[i].setFont(Constants.menuFont.deriveFont(Font.PLAIN, 40));
             add(labels[i]);
         }
     }
 
-    private Color createGradientColor(Color startColor, Color endColor) {
-        int redDiff = endColor.getRed() - startColor.getRed();
-        int greenDiff = endColor.getGreen() - startColor.getGreen();
-        int blueDiff = endColor.getBlue() - startColor.getBlue();
+    private void createPersonalScoreLabel() {
+        personalScore = new JLabel("Score: XXXXXX", SwingConstants.CENTER);
+        personalScore.setFont(Constants.menuFont.deriveFont(Font.PLAIN, 40));
+        personalScore.setForeground(Color.WHITE);
+        personalScore.setBackground(Constants.TRANSLUCENT_BLACK);
 
-        return new Color(
-                startColor.getRed() + redDiff / 2,
-                startColor.getGreen() + greenDiff / 2,
-                startColor.getBlue() + blueDiff / 2
-        );
+        AlphaContainer container = new AlphaContainer(personalScore);
+        container.setBounds(60, 865, 600, 100);
+        add(container);
+    }
+
+    private void createNamePanel() {
+        namePanel = new NamePanel();
+
+        AlphaContainer container = new AlphaContainer(namePanel);
+        container.setBounds(780, 865, 600, 100);
+        add(container);
     }
 
     private int[] calculateLabelPosition(int index) {

@@ -33,4 +33,6 @@ public class CustomLabelUI extends BasicLabelUI {
             super.paintEnabledText(l, g, s, textX, textY);
         }
     }
+
+
 }
