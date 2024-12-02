@@ -10,8 +10,8 @@ public class LevelPanel extends JPanel {
     private JLabel label;
 
     public LevelPanel() {
-        setBackground(Color.DARK_GRAY);
         setLayout(new BorderLayout());
+        setOpaque(false);
 
         initializeLabel();
     }

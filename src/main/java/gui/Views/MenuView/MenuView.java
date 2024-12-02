@@ -56,6 +56,10 @@ public class MenuView extends JPanel {
         }
     }
 
+    public void resetMenu() {
+        buttonBox.resetMenu();
+    }
+
     @Override
     protected void paintComponent(Graphics g) {
         super.paintComponent(g);

@@ -16,7 +16,7 @@ public class NextPanel extends JPanel {
 
     public NextPanel() {
         setLayout(new BorderLayout());
-        setBackground(Color.GREEN);
+        setBackground(Color.BLACK);
 
         initializeLabel();
         initializeDisplayPanel();
@@ -30,9 +30,6 @@ public class NextPanel extends JPanel {
         label.setPreferredSize(new Dimension(150, 55));
         label.setFont(Constants.menuFont.deriveFont(Font.PLAIN, fontSize));
         label.setForeground(Color.WHITE);
-
-        label.setOpaque(true);
-        label.setBackground(Color.RED);
 
         add(label, BorderLayout.NORTH);
     }
@@ -55,15 +52,15 @@ public class NextPanel extends JPanel {
 
     private void initializeSidePanels() {
         JPanel right = new JPanel();
-        right.setBackground(Color.YELLOW);
+        right.setOpaque(false);
         right.setPreferredSize(new Dimension(20, 0));
 
         JPanel left = new JPanel();
-        left.setBackground(Color.YELLOW);
+        left.setOpaque(false);
         left.setPreferredSize(new Dimension(20, 0));
 
         JPanel down = new JPanel();
-        down.setBackground(Color.YELLOW);
+        down.setOpaque(false);
         down.setPreferredSize(new Dimension(0, 18));
 
         add(right, BorderLayout.EAST);

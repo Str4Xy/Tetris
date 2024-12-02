@@ -1,0 +1,9 @@
+A_TYPE:
+Sandist, 500000
+Marcus, 400000
+Thomas, 300000
+Kevin, 250000
+John, 200000
+Kirill, 150000
+Leon, 100000
+Olaf, 50000

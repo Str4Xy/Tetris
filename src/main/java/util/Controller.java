@@ -11,6 +11,7 @@ import logic.GameFieldModel;
 
 import javax.swing.*;
 import java.awt.*;
+import java.awt.event.KeyListener;
 
 public class Controller {
 
@@ -59,12 +60,16 @@ public class Controller {
         gameFieldModel = new GameFieldModel(this);
         gameKeyListener = new GameKeyListener(gameFieldModel);
         frame.addKeyListener(gameKeyListener);
+        frame.requestFocusInWindow();
 
         cardLayout.show(mainPanel, Constants.SINGLE_PLAYER_VIEW_CARD);
     }
 
     public void endGame(String cardName) {
         frame.setSize(new Dimension(Constants.FRAME_WIDTH, Constants.FRAME_HEIGHT));
+        leaderboardView.prepare(gameFieldModel.getScore());
+        frame.removeKeyListener(gameKeyListener);
+        removeCard();
         showCard(cardName);
     }
 
@@ -72,12 +77,16 @@ public class Controller {
         cardLayout.show(mainPanel, cardName);
     }
 
-    public void removeCard(String cardName) {
-        // TODO: Implementation (Should remove Card and GameKeyListener)
+    public void removeCard() {
+        mainPanel.remove(singlePlayerView);
     }
 
     public void gameOver() {
         singlePlayerView.showGameOver();
+    }
+
+    public void resetMenuView() {
+        menuView.resetMenu();
     }
 
     public void updateGameField(Field[][] gameField) {

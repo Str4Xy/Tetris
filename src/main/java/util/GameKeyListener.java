@@ -26,6 +26,7 @@ public class GameKeyListener extends KeyAdapter {
                 break;
             case KeyEvent.VK_RIGHT:
                 gameFieldModel.moveTetronimoOnXAxis(1);
+                System.out.println("AAA");
                 break;
             case KeyEvent.VK_SPACE:
                 gameFieldModel.rotateTetronimo();

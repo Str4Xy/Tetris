@@ -18,7 +18,9 @@ public class GameFieldModel {
     private Tetronimo nextTetronimo;
     private boolean isRunning = false;
 
-    int lines = 0, level = 0, score = 0;
+    private int lines = 0;
+    private int level = 0;
+    private int score = 0;
 
     public GameFieldModel(Controller controller) {
         this.controller = controller;
@@ -263,5 +265,9 @@ public class GameFieldModel {
 
     public void setActiveTetronimo(Tetronimo activeTetronimo) {
         this.activeTetronimo = activeTetronimo;
+    }
+
+    public int getScore() {
+        return score;
     }
 }

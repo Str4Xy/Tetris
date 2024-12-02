@@ -12,7 +12,7 @@ public class GameModePanel extends JPanel {
 
     public GameModePanel() {
         setLayout(new BorderLayout());
-        setBackground(Color.CYAN);
+        setBackground(Color.BLACK);
 
         initializeLabel();
     }

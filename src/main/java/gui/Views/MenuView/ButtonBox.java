@@ -1,5 +1,6 @@
 package gui.Views.MenuView;
 
+import enums.GameMode;
 import util.Constants;
 import util.Controller;
 
@@ -55,6 +56,8 @@ public class ButtonBox extends JPanel {
     private void createLeaderboardButton() {
         leaderboard = new MenuButton("Leaderboard");
         leaderboard.setBounds(150, 350, 500, 100);
+        leaderboard.addActionListener(e -> controller.showCard(Constants.LEADER_BOARD_VIEW));
+
         add(leaderboard);
     }
 
@@ -80,9 +83,7 @@ public class ButtonBox extends JPanel {
             @Override
             public void actionPerformed(ActionEvent e) {
                 // TODO: Create Buttons for different GameModes
-                //controller.startSinglePlayerGame(GameMode.A_TYPE);
-                // TODO: Switch after HighscoreView is implemented
-                controller.showCard(Constants.LEADER_BOARD_VIEW);
+                controller.startSinglePlayerGame(GameMode.A_TYPE);
             }
         });
 
@@ -108,5 +109,15 @@ public class ButtonBox extends JPanel {
         });
 
         add(back);
+    }
+
+    public void resetMenu() {
+        start.setVisible(true);
+        options.setVisible(true);
+        leaderboard.setVisible(true);
+        exit.setVisible(true);
+
+        singlePlayer.setVisible(false);
+        back.setVisible(false);
     }
 }

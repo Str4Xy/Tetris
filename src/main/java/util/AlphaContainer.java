@@ -16,6 +16,8 @@ import javax.swing.JComponent;
  *  These components attempt to get around this problem by doing the
  *  background painting on behalf of its contained Component, using the
  *  background Color of the Component.
+ * <p>
+ *  To make these Containers invisible use {@code JComponent.getParent().setVisible(false)}
  *
  *  @see <a href="https://tips4java.wordpress.com/2009/05/31/backgrounds-with-transparency/">Original Code</a>
  */
@@ -30,6 +32,12 @@ public class AlphaContainer extends JComponent
         setOpaque(false);
         component.setOpaque(false);
         add( component );
+    }
+
+    public static AlphaContainer wrap(JComponent component, int x, int y, int width, int height) {
+        AlphaContainer alphaContainer = new AlphaContainer(component);
+        alphaContainer.setBounds(x, y, width, height);
+        return alphaContainer;
     }
 
     /**

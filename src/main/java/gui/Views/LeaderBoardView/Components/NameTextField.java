@@ -49,7 +49,7 @@ public class NameTextField extends JTextField {
             int currentLength = fb.getDocument().getLength();
             int newLength = currentLength + text.length() - length;
 
-            if (newLength <= maxLength) {
+            if (newLength <= maxLength && !text.equals(" ")) {
                 super.replace(fb, offset, length, text, attrs);
             }
         }

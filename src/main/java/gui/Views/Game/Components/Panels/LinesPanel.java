@@ -12,7 +12,7 @@ public class LinesPanel extends JPanel {
 
     public LinesPanel() {
         setLayout(new BorderLayout());
-        setBackground(Color.PINK);
+        setBackground(Color.BLACK);
 
         initializeLabel();
     }

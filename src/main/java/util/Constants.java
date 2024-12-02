@@ -28,6 +28,8 @@ public class Constants {
 
     public static final int[] SCORE_ADJACENT_LINES = {40, 100, 300, 1200};
 
+    public static final String SCORES_FILE = "saves/scores.txt";
+
     public static Font menuFont;
 
     static {

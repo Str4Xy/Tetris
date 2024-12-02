@@ -1,14 +1,18 @@
 package gui.Views.LeaderBoardView;
 
+import enums.GameMode;
 import gui.Views.LeaderBoardView.Components.GradientLabel;
 import gui.Views.LeaderBoardView.Components.NamePanel;
 import util.AlphaContainer;
 import util.Constants;
 import util.Controller;
+import util.FileHandler;
 
 import javax.imageio.ImageIO;
 import javax.swing.*;
 import java.awt.*;
+import java.awt.event.ActionEvent;
+import java.awt.event.ActionListener;
 import java.io.IOException;
 import java.net.URL;
 
@@ -20,9 +24,9 @@ public class LeaderboardView extends JPanel {
     private final static int AMOUNT_SCORES = 8;
     private final GradientLabel[] labels = new GradientLabel[AMOUNT_SCORES];
 
-    private JLabel personalScore, message;
+    private JLabel personalScore;
     private NamePanel namePanel;
-    private JButton safe, exit;
+    private JButton save, exit;
 
 
     public LeaderboardView(Controller controller) {
@@ -37,6 +41,8 @@ public class LeaderboardView extends JPanel {
         createScoreLabels();
         createPersonalScoreLabel();
         createNamePanel();
+        createSaveButton();
+        createExitButton();
     }
 
     private void createHeader() {
@@ -87,17 +93,67 @@ public class LeaderboardView extends JPanel {
         personalScore.setForeground(Color.WHITE);
         personalScore.setBackground(Constants.TRANSLUCENT_BLACK);
 
-        AlphaContainer container = new AlphaContainer(personalScore);
-        container.setBounds(60, 865, 600, 100);
-        add(container);
+        add(AlphaContainer.wrap(personalScore, 60, 865, 600, 100));
+        personalScore.setVisible(false);
+        personalScore.getParent().setVisible(false);
     }
 
     private void createNamePanel() {
         namePanel = new NamePanel();
+        add(AlphaContainer.wrap(namePanel, 780, 865, 600, 100));
 
-        AlphaContainer container = new AlphaContainer(namePanel);
-        container.setBounds(780, 865, 600, 100);
-        add(container);
+        namePanel.setVisible(false);
+        namePanel.getParent().setVisible(false);
+    }
+
+    private void createSaveButton() {
+        save = new JButton("Save");
+        save.addActionListener(new ActionListener() {
+            @Override
+            public void actionPerformed(ActionEvent e) {
+                System.out.println("Save Button pressed");
+                namePanel.setVisible(false);
+                namePanel.getParent().setVisible(false);
+                save.setVisible(false);
+                save.getParent().setVisible(false);
+                exit.setVisible(true);
+                exit.getParent().setVisible(true);
+
+                saveHighScore();
+            }
+        });
+        createButton(save);
+
+        save.setVisible(false);
+        save.getParent().setVisible(false);
+    }
+
+    private void createExitButton() {
+        exit = new JButton("Exit");
+        exit.addActionListener(new ActionListener() {
+            @Override
+            public void actionPerformed(ActionEvent e) {
+                personalScore.setVisible(false);
+                personalScore.getParent().setVisible(false);
+                controller.resetMenuView();
+                controller.showCard(Constants.MENU_VIEW_CARD);
+            }
+        });
+        createButton(exit);
+    }
+
+    private void createButton(JButton button) {
+        button.setFont(Constants.menuFont.deriveFont(Font.PLAIN, 40));
+        button.setForeground(Color.WHITE);
+        button.setBackground(Constants.TRANSLUCENT_BLACK);
+        button.addActionListener(new ActionListener() {
+            @Override
+            public void actionPerformed(ActionEvent e) {
+
+            }
+        });
+
+        add(AlphaContainer.wrap(button, 1500, 865, 300, 100));
     }
 
     private int[] calculateLabelPosition(int index) {
@@ -116,6 +172,79 @@ public class LeaderboardView extends JPanel {
             }
         }
         throw new IllegalArgumentException("Cannot calculate Label position for index: " + index);
+    }
+
+    public void prepare(int score) {
+        // TODO: Put GameMode in Parameters
+        Highscore[] highScores = FileHandler.readScoresFromFile(GameMode.A_TYPE);
+        updateHighScoreLabels(highScores);
+
+        if (isAHighscore(score, highScores)) {
+            save.setVisible(true);
+            save.getParent().setVisible(true);
+            namePanel.setVisible(true);
+            namePanel.getParent().setVisible(true);
+            personalScore.setVisible(true);
+            personalScore.getParent().setVisible(true);
+            exit.setVisible(false);
+            exit.getParent().setVisible(false);
+        }
+        else {
+            exit.setVisible(true);
+            exit.getParent().setVisible(true);
+        }
+
+        personalScore.setVisible(true);
+        personalScore.getParent().setVisible(true);
+        personalScore.setText(String.format("Score: %06d", score));
+    }
+
+    private void updateHighScoreLabels(Highscore[] highScores) {
+        for (int i = 0; i < labels.length; i++) {
+            labels[i].setText(buildHighscoreText(highScores[i], labels[i].getText().charAt(0)));
+        }
+    }
+
+    private String buildHighscoreText(Highscore highScore, char number) {
+        int amountSpaces = 16 - highScore.getName().length() - 7;
+        return String.format(number + ". " + highScore.getName() +":%s%06d", " ".repeat(amountSpaces), highScore.getScore());
+    }
+
+    private boolean isAHighscore(int score, Highscore[] highScores) {
+        for (Highscore highscore : highScores) {
+            if (score > highscore.getScore()) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    private void saveHighScore() {
+        int score = Integer.parseInt(personalScore.getText().split(": ")[1]);
+
+        Highscore[] highScores = getUpdatedHighScores(new Highscore(namePanel.getNameInTextField(), score));
+        updateHighScoreLabels(highScores);
+        FileHandler.writeScoresToFile(highScores);
+    }
+
+    private Highscore[] getUpdatedHighScores(Highscore score) {
+        // TODO: Make it work for all GameModes AND optimize this piece of code
+        Highscore[] highScores =  FileHandler.readScoresFromFile(GameMode.A_TYPE);
+        Highscore temp = null;
+
+        for (int i = 0; i < highScores.length; i++) {
+            if (temp == null && score.getScore() > highScores[i].getScore()) {
+                temp = highScores[i];
+                highScores[i] = score;
+            }
+
+            if (temp != null && i != highScores.length - 1) {
+                Highscore temp2 = highScores[i + 1];
+                highScores[i + 1] = temp;
+                temp = temp2;
+            }
+        }
+        return highScores;
     }
 
     private void loadBackgroundImage() {

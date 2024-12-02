@@ -8,6 +8,7 @@ import java.awt.*;
 public class NamePanel extends JPanel {
 
     private NameTextField textField;
+    private JLabel nameLabel;
 
     public NamePanel() {
        setLayout(null);
@@ -18,7 +19,7 @@ public class NamePanel extends JPanel {
     }
 
     private void createNameLabel() {
-        JLabel nameLabel = new JLabel("Name:", SwingConstants.CENTER);
+        nameLabel = new JLabel("Name:", SwingConstants.CENTER);
         nameLabel.setForeground(Color.WHITE);
         nameLabel.setFont(Constants.menuFont.deriveFont(Font.PLAIN, 40));
         nameLabel.setBounds(0, 0, 250, 100);
@@ -34,5 +35,9 @@ public class NamePanel extends JPanel {
         textField.setFont(Constants.menuFont.deriveFont(Font.PLAIN, 40));
 
         add(textField);
+    }
+
+    public String getNameInTextField() {
+        return textField.getText();
     }
 }

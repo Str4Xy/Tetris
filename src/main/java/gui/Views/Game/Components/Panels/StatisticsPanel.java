@@ -14,8 +14,7 @@ public class StatisticsPanel extends JPanel {
 
     public StatisticsPanel() {
         setLayout(null);
-        setBackground(Color.BLUE);
-
+        setOpaque(false);
         buildPanel();
     }
 
@@ -43,10 +42,6 @@ public class StatisticsPanel extends JPanel {
         label.setForeground(Color.WHITE);
         label.setBounds(20, 20, 320, 60);
 
-        // TODO: Delete after development:
-        label.setOpaque(true);
-        label.setBackground(Color.RED);
-
         add(label);
     }
 
@@ -59,10 +54,6 @@ public class StatisticsPanel extends JPanel {
             labels[i].setFont(Constants.menuFont.deriveFont(Font.PLAIN, fontsize));
             labels[i].setBounds(30, y, 300, 50);
             y += 70;
-
-            // TODO: Delete after development
-            labels[i].setOpaque(true);
-            labels[i].setBackground(Color.RED);
 
             add(labels[i]);
         }

@@ -12,7 +12,7 @@ public class ScorePanel extends JPanel {
 
     public ScorePanel() {
         setLayout(null);
-        setBackground(Color.YELLOW);
+        setOpaque(false);
 
         initializeLabels();
     }
@@ -35,12 +35,6 @@ public class ScorePanel extends JPanel {
         topScore.setBounds(10, 60, 200, 50);
         topScore.setForeground(Color.WHITE);
 
-        // DELETE:
-        top.setOpaque(true);
-        topScore.setOpaque(true);
-        top.setBackground(Color.BLACK);
-        topScore.setBackground(Color.RED);
-
         add(top);
         add(topScore);
     }
@@ -57,12 +51,6 @@ public class ScorePanel extends JPanel {
         currentScore.setFont(Constants.menuFont.deriveFont(Font.PLAIN, fontSize));
         currentScore.setBounds(10, 180, 200, 50);
         currentScore.setForeground(Color.WHITE);
-
-        // DELETE:
-        score.setOpaque(true);
-        currentScore.setOpaque(true);
-        score.setBackground(Color.BLACK);
-        currentScore.setBackground(Color.RED);
 
         add(score);
         add(currentScore);
